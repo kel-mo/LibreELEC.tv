@@ -1,4 +1,4 @@
-From befedab4d367fc7e7e1a8c3067cb90da853dc6ce Mon Sep 17 00:00:00 2001
+From 4bb496aae17bab36702552796f7b0679495d8e0a Mon Sep 17 00:00:00 2001
 From: Kel Modderman <kelvmod@gmail.com>
 Date: Fri, 2 Oct 2026 11:05:52 +1000
 Subject: [PATCH] [guilib] Allow textures to be mipmapped
@@ -282,7 +282,7 @@ index 7279289601..f1236482e1 100644
  
    std::vector< std::pair<unsigned int, CLargeTexture *> > m_queued;
 diff --git a/xbmc/guilib/GUIControlFactory.cpp b/xbmc/guilib/GUIControlFactory.cpp
-index 3fdddfb921..7ded41a088 100644
+index 6bd69615b6..ca4042b76a 100644
 --- a/xbmc/guilib/GUIControlFactory.cpp
 +++ b/xbmc/guilib/GUIControlFactory.cpp
 @@ -447,6 +447,8 @@ bool CGUIControlFactory::GetTexture(const TiXmlNode* pRootNode,
@@ -384,6 +384,3 @@ index d4936a31f5..2ae9dc4260 100644
  TEST(TestGUIControlFactory, GetTextureSubpixel)
  {
    CGUITestComponent comp;
--- 
-2.55.0
-

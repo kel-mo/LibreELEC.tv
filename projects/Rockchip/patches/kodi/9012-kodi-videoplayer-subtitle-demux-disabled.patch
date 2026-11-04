@@ -1,8 +1,8 @@
-From 76c6dab2928b07c86063121ba7671dc6c4b6fcf1 Mon Sep 17 00:00:00 2001
+From 88d3df0c90ea289bae94a82fb1f243731924bc3d Mon Sep 17 00:00:00 2001
 From: smp79 <sergey79@gmail.com>
 Date: Sat, 24 Oct 2026 19:30:13 +0300
 Subject: [PATCH] [VideoPlayer] Only mark a subtitle stream demuxer-disabled if
-  the demuxer honours it
+ the demuxer honours it
 
 CVideoPlayer::SetEnableStream() set CCurrentStream::demuxDisabled whenever
 it asked the demuxer to disable a stream, but most demuxers do not
@@ -43,7 +43,7 @@ ffmpeg-demuxed subtitles go back to a plain visibility toggle.
  11 files changed, 34 insertions(+), 19 deletions(-)
 
 diff --git a/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemux.h b/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemux.h
-index 7dd7baecae..a2affea2b2 100644
+index 9d71b2ea22..5c39a4d450 100644
 --- a/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemux.h
 +++ b/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemux.h
 @@ -355,8 +355,13 @@ public:
@@ -71,10 +71,10 @@ index 7dd7baecae..a2affea2b2 100644
    virtual CDemuxStream* GetStream(int iStreamId) const = 0;
    virtual std::string GetStreamCodecName(int iStreamId) { return ""; }
 diff --git a/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxClient.cpp b/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxClient.cpp
-index 33f0dc89bc..e14a6ba094 100644
+index 46af5072c9..db247df0e9 100644
 --- a/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxClient.cpp
 +++ b/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxClient.cpp
-@@ -718,12 +718,12 @@ void CDVDDemuxClient::FillBuffer(bool mode)
+@@ -743,12 +743,12 @@ void CDVDDemuxClient::FillBuffer(bool mode)
    }
  }
  
@@ -105,7 +105,7 @@ index f1d646475a..0de15cc8dd 100644
    void SetVideoResolution(unsigned int width, unsigned int height) override;
    bool IsStreaming() const override;
 diff --git a/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxVobsub.cpp b/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxVobsub.cpp
-index 86b1514bba..76dafa4312 100644
+index aa06ed80e0..690ca34c02 100644
 --- a/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxVobsub.cpp
 +++ b/xbmc/cores/VideoPlayer/DVDDemuxers/DVDDemuxVobsub.cpp
 @@ -261,14 +261,15 @@ bool CDVDDemuxVobsub::ParseTimestamp(SState& state, std::string& line)
@@ -193,7 +193,7 @@ index 01f902ee1e..2cf54081af 100644
      virtual int GetNrOfStreams() const = 0;
      virtual void SetSpeed(int iSpeed) = 0;
 diff --git a/xbmc/cores/VideoPlayer/DVDInputStreams/InputStreamAddon.cpp b/xbmc/cores/VideoPlayer/DVDInputStreams/InputStreamAddon.cpp
-index 9ee4232f51..53da89facb 100644
+index 46cb5da0c4..f26f43dd53 100644
 --- a/xbmc/cores/VideoPlayer/DVDInputStreams/InputStreamAddon.cpp
 +++ b/xbmc/cores/VideoPlayer/DVDInputStreams/InputStreamAddon.cpp
 @@ -593,12 +593,13 @@ KODI_HANDLE CInputStreamAddon::cb_get_stream_transfer(KODI_HANDLE handle,
@@ -226,10 +226,10 @@ index 683db903b9..2f1990c8b0 100644
  
    int GetNrOfStreams() const override;
 diff --git a/xbmc/cores/VideoPlayer/VideoPlayer.cpp b/xbmc/cores/VideoPlayer/VideoPlayer.cpp
-index 3e0a3aee1b..f9829ae55d 100644
+index 7e8e8fe18e..be03a6050f 100644
 --- a/xbmc/cores/VideoPlayer/VideoPlayer.cpp
 +++ b/xbmc/cores/VideoPlayer/VideoPlayer.cpp
-@@ -4065,8 +4065,10 @@ void CVideoPlayer::SetEnableStream(CCurrentStream& current, bool isEnabled)
+@@ -4120,8 +4120,10 @@ void CVideoPlayer::SetEnableStream(CCurrentStream& current, bool isEnabled)
    if (m_pDemuxer && STREAM_SOURCE_MASK(current.source) == STREAM_SOURCE_DEMUX &&
        m_SelectionStreams.Contains(current.type, current.source, current.demuxerId, current.id))
    {
@@ -242,6 +242,3 @@ index 3e0a3aee1b..f9829ae55d 100644
    }
  }
  
--- 
-2.55.0
-
